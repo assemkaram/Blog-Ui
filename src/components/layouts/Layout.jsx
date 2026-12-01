@@ -1,9 +1,10 @@
 import { Outlet } from "react-router";
+import NavBar from "./NavBar";
 
 function Layout() {
   return (
     <>
-      <header className="border-b border-gray-200 p-4">Navbar</header>
+        <NavBar />
       <main className="max-w-page mx-auto px-4 py-10">
         <Outlet />
       </main>
