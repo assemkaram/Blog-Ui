@@ -31,7 +31,7 @@ function NavBar() {
           <button type="button" aria-label="Toggle menu" aria-expanded={isOpen} onClick={toggleHandler} className="hidden rounded-md border border-line p-2 max-md:block">
             {isOpen ? <X className="size-5 " aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
-          <nav aria-label="Main navigation" className={`max-md:w-full ${isOpen ? "" : "hidden"}`}> 
+          <nav aria-label="Main navigation" className={`max-md:w-full ${isOpen ? "" : "max-md:hidden"}`}> 
             <ul className="flex items-center gap-6 text-sm text-ink max-md:gap-3 max-md:pt-4 max-md:flex-col">
               {navLinks.map((link) => (
                 <li key={link.to}>
