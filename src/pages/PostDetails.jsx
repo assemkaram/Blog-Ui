@@ -65,22 +65,25 @@ function PostDetails() {
           </div>
         </header>
 
-        <h1 className="text-4xl font-bold text-ink max-lg:text-3xl max-md:text-2xl">Designing calm interfaces that scale</h1>
+        <h1 className="text-4xl font-bold text-ink max-lg:text-3xl max-md:text-2xl">
+          Designing calm interfaces that scale
+        </h1>
 
         <div className="flex flex-col gap-4 text-ink">
           <p>
-            Calm interfaces are not empty interfaces. They are deliberate: fewer competing
-            actions, a clear hierarchy, and enough breathing room for the content to lead the way.
+            Calm interfaces are not empty interfaces. They are deliberate: fewer
+            competing actions, a clear hierarchy, and enough breathing room for
+            the content to lead the way.
           </p>
           <p>
-            Every screen has a job. When everything on the screen asks for attention at the same
-            volume, nothing gets heard. Calm design turns the volume down on the frame so the
-            content can speak.
+            Every screen has a job. When everything on the screen asks for
+            attention at the same volume, nothing gets heard. Calm design turns
+            the volume down on the frame so the content can speak.
           </p>
           <p>
-            A page with one clear action feels faster than a page with five equal ones. Remove
-            secondary actions from the first view and give the primary action a single, obvious
-            place.
+            A page with one clear action feels faster than a page with five
+            equal ones. Remove secondary actions from the first view and give
+            the primary action a single, obvious place.
           </p>
         </div>
 
@@ -98,8 +101,7 @@ function PostDetails() {
             aria-label="View 4 comments"
             className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold text-muted hover:bg-canvas hover:text-ink"
           >
-            <MessageCircle className="size-4" aria-hidden="true" />
-            4
+            <MessageCircle className="size-4" aria-hidden="true" />4
           </button>
         </footer>
       </article>

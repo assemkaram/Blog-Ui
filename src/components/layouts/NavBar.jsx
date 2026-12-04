@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import authContext from "../../context/AuthContext";
 import { Link } from "react-router";
 import { PencilLine, LogOut, Menu, X } from "lucide-react";
 const navLinks = [
@@ -11,6 +12,8 @@ const navLinks = [
 function Navbar() {
   // L1
   const [isOpen, setIsOpen] = useState(false);
+  const { user, logout } = useContext(authContext);
+
   // L3 => Handler
   const toggleHandler = () => {
     setIsOpen(!isOpen);
@@ -23,7 +26,10 @@ function Navbar() {
           to="/"
           className="flex items-center gap-2 text-lg font-black text-ink"
         >
-          <PencilLine className="size-9 rounded-lg bg-primary p-2 text-white" aria-hidden="true" />
+          <PencilLine
+            className="size-9 rounded-lg bg-primary p-2 text-white"
+            aria-hidden="true"
+          />
           Blog
         </Link>
         <button
@@ -59,15 +65,30 @@ function Navbar() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                to="/login"
-                className="flex items-center gap-2 rounded-md px-3 py-2 font-bold text-danger hover:bg-danger-soft"
-              >
-                Logout
-                <LogOut className="size-5" aria-hidden="true" />
-              </Link>
-            </li>
+            {user ? (
+              <li>
+                <span className="px-3 py-2 font-bold text-ink">
+                  {user.name}
+                </span>
+                <Link
+                  to="/login"
+                  onClick={logout}
+                  className="flex items-center gap-2 rounded-md px-3 py-2 font-bold text-danger hover:bg-danger-soft"
+                >
+                  Logout
+                  <LogOut className="size-5" aria-hidden="true" />
+                </Link>
+              </li>
+            ) : (
+              <li>
+                <Link
+                  to="/login"
+                  className="flex items-center gap-2 rounded-md px-3 py-2 font-bold text-danger hover:bg-danger-soft"
+                >
+                  Login
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
       </div>

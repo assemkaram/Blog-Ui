@@ -2,8 +2,18 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { Heart, MessageCircle } from "lucide-react";
 import Avatar from "../ui/Avatar";
+// import styles from "./PostCard.module.css";
 
-function PostCard({ id, author, initials, date, title, excerpt, likes, comments }) {
+function PostCard({
+  id,
+  author,
+  initials,
+  date,
+  title,
+  excerpt,
+  likes,
+  comments,
+}) {
   // L1 => Data
   const [liked, setLiked] = useState(false);
 
@@ -17,6 +27,7 @@ function PostCard({ id, author, initials, date, title, excerpt, likes, comments 
   const commentsLabel = `${comments} ${comments === 1 ? "comment" : "comments"}`;
 
   // L4 => View
+  // console.log(styles);
   return (
     <article
       className={`flex flex-col gap-3 rounded-2xl border bg-surface p-5 shadow-sm ${
@@ -37,7 +48,10 @@ function PostCard({ id, author, initials, date, title, excerpt, likes, comments 
         </Link>
       </h2>
 
-      <p className="line-clamp-3 text-sm text-muted">{excerpt}</p>
+      <p className="excerpt line-clamp-3 text-sm text-muted">{excerpt}</p>
+      {/* <p className={`${styles.excerpt} line-clamp-3 text-sm text-muted`}>
+        {excerpt}
+      </p> */}
 
       <footer className="mt-auto flex flex-wrap gap-2 border-t border-line pt-3">
         <button

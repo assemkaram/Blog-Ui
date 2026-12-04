@@ -1,4 +1,14 @@
-function FormField({ id, label, type = "text", name, placeholder, error, hint, as }) {
+function FormField({
+  id,
+  label,
+  type = "text",
+  name,
+  placeholder,
+  error,
+  hint,
+  as,
+  ...filedProps
+}) {
   // L4 => View
   return (
     <div className="flex flex-col gap-1.5">
@@ -11,6 +21,7 @@ function FormField({ id, label, type = "text", name, placeholder, error, hint, a
           name={name}
           rows={5}
           placeholder={placeholder}
+          {...filedProps}
           aria-invalid={error ? "true" : undefined}
           className={
             error
@@ -24,6 +35,7 @@ function FormField({ id, label, type = "text", name, placeholder, error, hint, a
           name={name}
           type={type}
           placeholder={placeholder}
+          {...filedProps}
           aria-invalid={error ? "true" : undefined}
           className={
             error
