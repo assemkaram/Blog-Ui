@@ -1,14 +1,14 @@
 import { Outlet } from "react-router";
-import NavBar from "./NavBar";
+import Navbar from "./Navbar";
 
 function Layout() {
   return (
-    <>
-        <NavBar />
+    <div className="min-h-screen bg-canvas">
+      <Navbar />
       <main className="max-w-page mx-auto px-4 py-10">
         <Outlet />
       </main>
-    </>
+    </div>
   );
 }
 

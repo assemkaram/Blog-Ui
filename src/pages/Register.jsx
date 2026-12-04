@@ -1,107 +1,57 @@
-import { useState } from "react";
 import { Link } from "react-router";
+import AuthLayout from "../components/layouts/AuthLayout";
+import FormField from "../components/ui/FormField";
+import Button from "../components/ui/Button";
 
-export default function Register() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log({ name, email, password, confirmPassword });
-  };
-
-  const inputClass =
-    "w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-900 placeholder-slate-400 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
-  const labelClass = "block text-sm font-semibold text-slate-900 mb-2";
-
+function Register() {
+  // L4 => View
   return (
-    <div className="min-h-[calc(100vh-16rem)] flex items-center justify-center p-6">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-100 p-8">
-        <h1 className="text-3xl font-bold text-slate-900">Create account</h1>
-        <p className="mt-2 text-slate-500">
-          Join the blog and start sharing your ideas.
-        </p>
-
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-          <div>
-            <label htmlFor="name" className={labelClass}>
-              Name
-            </label>
-            <input
-              id="name"
-              type="text"
-              placeholder="Your full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="email" className={labelClass}>
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="password" className={labelClass}>
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              placeholder="Create a password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className={inputClass}
-            />
-            <p className="mt-2 text-sm text-slate-500">
-              Use at least 8 characters.
-            </p>
-          </div>
-
-          <div>
-            <label htmlFor="confirmPassword" className={labelClass}>
-              Confirm password
-            </label>
-            <input
-              id="confirmPassword"
-              type="password"
-              placeholder="Repeat your password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full rounded-xl bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 active:scale-[0.99]"
-          >
+    <AuthLayout>
+      <section className="rounded-2xl border border-line bg-surface p-8 shadow-sm max-md:p-6">
+        <h1 className="text-2xl font-bold text-ink">Create account</h1>
+        <p className="mt-0.5 text-sm text-muted">Join the blog and start sharing your ideas.</p>
+        <form className="mt-6 flex flex-col gap-4">
+          <FormField
+            id="register-name"
+            label="Name"
+            name="name"
+            placeholder="Your full name"
+          />
+          <FormField
+            id="register-email"
+            label="Email"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+          />
+          <FormField
+            id="register-password"
+            label="Password"
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            hint="Use at least 8 characters."
+          />
+          <FormField
+            id="register-confirm"
+            label="Confirm password"
+            type="password"
+            name="confirm-password"
+            placeholder="Repeat your password"
+          />
+          <Button type="submit" block>
             Register
-          </button>
+          </Button>
         </form>
-
-        <p className="mt-6 text-center text-slate-500">
+        <p className="mt-4 text-center text-sm text-muted">
           Already have an account?{" "}
-          <Link
-            to="/login"
-            className="font-medium text-blue-600 hover:underline"
-          >
+          <Link to="/login" className="font-bold text-primary hover:underline">
             Login
           </Link>
         </p>
-      </div>
-    </div>
+      </section>
+    </AuthLayout>
   );
 }
+
+export default Register;

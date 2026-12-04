@@ -1,11 +1,20 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
   --font-sans: "Lato", sans-serif;
   --container-page: 1120px;
 
   --color-primary: #3b6fd4;
-  --color-ink : #1d2433;
+  --color-ink: #1d2433;
   --color-line: #e2e6ee;
-  --color-surface:#fff;
+  --color-surface: #fff;
+  --color-primary-soft: #e8effc;
+  --color-primary-strong: #2f5cb4;
+  --color-canvas: #f4f6fa;
+  --color-muted: #667085;
+  --color-danger: #cf3f3f;
+  --color-danger-strong: #b33535;
+  --color-danger-soft: #fdecec;
+  --color-success: #2b8a62;
+  --color-success-soft: #e7f6ef;
 }
